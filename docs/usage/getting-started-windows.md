@@ -12,6 +12,7 @@ Tokilog はローカル保存を前提にした軽量な時間記録ツールで
 
 - [対象環境](#対象環境)
 - [1. zip を取得する](#1-zip-を取得する)
+  - [展開前に zip のブロックを解除する（CLI / Desktop GUI 共通）](#展開前に-zip-のブロックを解除するcli--desktop-gui-共通)
 - [2. CLI zip を展開する](#2-cli-zip-を展開する)
 - [3. CLI を PATH に追加する](#3-cli-を-path-に追加する)
 - [4. CLI の動作確認をする](#4-cli-の動作確認をする)
@@ -67,6 +68,19 @@ tokilog-desktop-net10.0-win-x64.zip
 ```
 
 CLI を使う場合は `tokilog-cli-net10.0-win-x64.zip`、Desktop GUI を試す場合は `tokilog-desktop-net10.0-win-x64.zip` を取得してください。Release に Windows 用 zip がない場合、その Release では Windows 用の配布物がまだ公開されていません。
+
+### 展開前に zip のブロックを解除する（CLI / Desktop GUI 共通）
+
+**ダウンロードしたら、zip を展開する前に次の操作を行ってください。** Windows がインターネットから取得したファイルをブロックし、展開後の実行ファイルや DLL の読み込みに影響することがあります。
+
+1. エクスプローラーで、ダウンロードした zip を右クリックして［プロパティ］を開く
+2. ［全般］タブの下部にある［セキュリティ］欄で［許可する］にチェックを入れる
+3. ［適用］→［OK］をクリックする
+4. zip を展開し、後続の CLI または Desktop GUI の手順へ進む
+
+公式の [Tokilog Releases](https://github.com/tfumiaki/tokilog-releases/releases) から取得した zip であることを確認してから操作してください。［許可する］が表示されない場合は、そのまま展開してください。CLI と Desktop GUI の両方をダウンロードした場合は、それぞれの zip に対して操作します。
+
+すでに展開して起動に問題が出ている場合は、元の zip に上記の操作を行い、新しいフォルダーへ展開し直してください。
 
 ## 2. CLI zip を展開する
 
@@ -154,7 +168,7 @@ PowerShell では `@project` や `#tag` をそのまま書くと別の構文と�
 
 ## Desktop GUI を試す場合
 
-Desktop GUI を試す場合は、`tokilog-desktop-net10.0-win-x64.zip` を任意のフォルダーに展開し、展開先の `Tokilog.Desktop.exe` を起動します。
+Desktop GUI を試す場合は、`tokilog-desktop-net10.0-win-x64.zip` を[展開前にブロック解除](#展開前に-zip-のブロックを解除するcli--desktop-gui-共通)してから任意のフォルダーに展開し、展開先の `Tokilog.Desktop.exe` を起動します。
 
 zip の中に `win-x64` フォルダーが入っている場合は、その中の `Tokilog.Desktop.exe` を実行してください。
 
