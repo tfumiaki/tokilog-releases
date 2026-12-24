@@ -6,6 +6,10 @@ Tokilog はローカル保存を前提にした軽量な時間記録ツールで
 
 この手順は Linux (Ubuntu) 向けです。macOS / Windows 向け Getting Started、deb / AppImage / Flatpak などのパッケージ、自動導入スクリプトは対象外です。
 
+**すでに記録がある方へ**　新しい版に置き換える前に、今の版でバックアップの束を作ってください。[Desktop GUI の手順](./gui-manual.md#db-の-upgrade) または [CLI の手順](./cli-manual.md#別の環境へ移すための束を作る) に従い、アプリのフォルダーや一時展開先を避け、自分だけが読める場所に保存します。作成に成功してから更新に進んでください。
+
+CLI の `tl upgrade` は DB の写しを作りません。Desktop GUI で DB を更新するときに自動で作られる写し（`before-upgrade`）は DB だけです。現在の Desktop GUI の復元機能や `tl db restore` では、この写しを復元できません。
+
 <!-- toc -->
 
 ## 目次
@@ -254,7 +258,7 @@ Tokilog が置くファイル（データディレクトリの中）:
 - `tokilog.db`（記録の DB）
 - `tokilog.db-wal`・`tokilog.db-shm`・`tokilog.db-journal`（SQLite の付随ファイル）
 - `tokilog.db.upgrade.lock`（upgrade のロック用のファイル。**記録は入っていません。個別に削除する場合は、このファイルは残してください** —— Tokilog が動いているあいだに消すと、同時に DB の更新などを始めないようにする仕組みが働かなくなります。ディレクトリごと削除する場合は一緒に消えてかまいません）
-- DB の更新・復元・ロックの解除の前に Tokilog が自動で作る写し。**これらにも記録が入っています**
+- Desktop GUI での DB 更新、DB の復元、ロック解除の前に Tokilog が自動で作る写し。**これらにも記録が入っています**
   - `tokilog.db.before-upgrade-<日時>.bak`・`tokilog.db.before-restore-<日時>.bak`・`tokilog.db.before-unlock-<日時>.bak`
   - `<日時>` は 17 桁の数字です（UTC の年月日時分秒とミリ秒）。同じ日時の写しがあったときは、その後ろに `-` と、32 文字の小文字の 16 進数（`0`〜`9` と `a`〜`f`）が付きます（例: `tokilog.db.before-upgrade-<日時>-<32 文字の 16 進数>.bak`）
   - 写しを作っている途中で終了したときは、`tokilog.db.before-upgrade-<日時>.<32 文字の小文字の 16 進数>.partial` の形の作りかけのファイルが残ることがあります（`before-restore`・`before-unlock` も同じ形）
