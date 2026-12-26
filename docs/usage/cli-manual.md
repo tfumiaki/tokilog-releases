@@ -441,6 +441,8 @@ tl config set export.auto.sourceId office-pc
 
 DB 単体を復元できるのは、保存した DB の更新履歴が復元に使う版の想定と完全に一致するときだけです。更新後の復元に備えるなら、**新しい版に置き換える前に**今の版で[バックアップの束](#別の環境へ移すための束を作る)を作ってください。
 
+> **注意（v0.4.0-alpha.10）**　次の版が出るまで、`tl db backup` に `--force` を付けず、毎回まだ使っていない新しいファイル名で保存してください。`--force` を付けて使用中の `tokilog.db` を保存先に指定すると、すべての記録を失うおそれがあります。既存のバックアップに上書きすると、途中で失敗した場合に以前のバックアップも失われます。
+
 ```console
 tl db backup --output ./tokilog-backup.db
 tl db backup --output ./tokilog-backup.db --force
